@@ -19,7 +19,7 @@ This is [retropineaple's ForbiddenItlwm](https://github.com/retropineaple/Forbid
 | | |
 | --- | --- |
 | Tested on | Dell XPS 15 9550 with an Intel Wi-Fi 6 AX200, macOS Tahoe 26.7.4 (second fix) and 26.7.5 (both). Both ran there as part of our own build, which holds more changes |
-| Checked for this fork | It compiles for Tahoe, Sequoia, Sonoma and Ventura, and the project's tests that run outside a Mac pass |
+| Checked for this fork | Each fix builds on an Intel Mac (macOS 15.8.3) for Tahoe, Sequoia, Sonoma and Ventura, and the project's own tests pass there, apart from those that need Tahoe |
 | Not tested | This exact version on a laptop, other cards, and links without any traffic (they can still drop) |
 
 **Build and install.** You need a Mac with Apple's Command Line Tools. Clone this fork instead of the original and follow the build and install steps in [INSTALL](docs/INSTALL.md).
