@@ -8,6 +8,26 @@
 
 > **New alpha: [0.8.0-alpha.2](https://github.com/retropineaple/ForbiddenItlwm/releases/tag/v0.8.0-alpha.2).** Experimental AirDrop on the older AC 8260, 9461 and 9560 (opt-in, [PR #183](https://github.com/retropineaple/ForbiddenItlwm/pull/183), [PR #184](https://github.com/retropineaple/ForbiddenItlwm/pull/184)), WPA3 on by default on Tahoe and Sequoia, and opt-in unlocking with an Apple Watch on Tahoe. It also fixes AirDrop transfers to the Mac that stop at 0 bytes, Wi-Fi missing after some boots, and Bluetooth headphones that need several clicks to connect. Sidecar and Universal Control traffic now goes out ahead of bulk data, but nobody has tested that with an iPad yet. New macOS builds: 26.7.5, 15.8.4, 15.8.5 and 14.8.10. Works on macOS Tahoe 26.7.x and Sequoia 15.7.x and 15.8.x, with Sonoma 14.8.x test builds and Ventura 13.7.8 builds; each macOS version has its own kexts. AirDrop still needs only `-btleadv` in `boot-args`. See the [CHANGELOG](CHANGELOG.md).
 
+## In this fork
+
+This is [retropineaple's ForbiddenItlwm](https://github.com/retropineaple/ForbiddenItlwm), source of 0.8.0-alpha.2, with two fixes added. Everything else, the warnings below included, is the same. If you don't have one of these two problems, use the original and its ready downloads.
+
+**1. Wi-Fi no longer drops after a minute on a good link (Tahoe).** macOS leaves a network when the driver hasn't reported a beacon or a received frame for 60 seconds. The Intel firmware hides most beacons from the driver, so this could happen in the middle of a download, with a strong signal. The I/O Registry then shows `missed beacons  timeout` in `FaultReporterHistory`. The driver now reports the frames it received every 2 seconds. It is always on.
+
+**2. Bluetooth comes back after sleep on laptops that cut the USB port's power (Tahoe 26.7.4 and 26.7.5).** On such a laptop the Bluetooth chip looks like a new device after every sleep, and macOS finds it but doesn't open it. With the boot argument `-btleadvwakerestart` next to `-btleadv`, macOS's Bluetooth service starts again after the wake; it takes about 5 seconds. Off by default, see [BOOT-FLAGS](docs/BOOT-FLAGS.md).
+
+| | |
+| --- | --- |
+| Tested on | Dell XPS 15 9550 with an Intel Wi-Fi 6 AX200, macOS Tahoe 26.7.4 (second fix) and 26.7.5 (both). Both ran there as part of our own build, which holds more changes |
+| Checked for this fork | It compiles for Tahoe, Sequoia, Sonoma and Ventura, and the project's tests that run outside a Mac pass |
+| Not tested | This exact version on a laptop, other cards, and links without any traffic (they can still drop) |
+
+**Build and install.** You need a Mac with Apple's Command Line Tools. Clone this fork instead of the original and follow the build and install steps in [INSTALL](docs/INSTALL.md).
+
+Both fixes were written with the help of Claude (an AI). The licenses are the project's own (see [License](#license)), and all credit for the driver goes to the people under [Credits](#credits).
+
+If you try it, please open an [issue](../../issues) and say which laptop, which card and which macOS version it worked on, or didn't.
+
 ## ⚠️ Read this first
 
 > [!WARNING]
